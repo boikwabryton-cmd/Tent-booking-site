@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manager Portal — Omosh Tent Rentals</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 5 L44 42 H4 Z' fill='%23b45309'/%3E%3Cpath d='M24 20 L33 42 H15 Z' fill='%23fff7ed'/%3E%3Cpath d='M2 42 H46' stroke='%231c1917' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#1c1917; --ink-soft:#57534e; --paper:#fffaf3; --card:#fff;
+    --line:#e7e0d5; --brand:#b45309; --brand-dark:#92400e;
+    --green:#15803d; --green-bg:#dcfce7; --amber:#a16207; --amber-bg:#fef3c7;
+    --red:#b91c1c; --red-bg:#fee2e2; --blue:#1d4ed8; --blue-bg:#dbeafe;
+    --radius:16px; --shadow:0 10px 30px rgba(28,25,23,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+  button{font:inherit;cursor:pointer}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1180px,94%);margin:0 auto}
+
+  header{position:sticky;top:0;z-index:40;background:rgba(255,250,243,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0}
+  .logo{display:flex;align-items:center;gap:11px}
+  .logo-badge{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#fff7ed,#fde68a);border:1px solid #fcd34d;display:grid;place-items:center;box-shadow:0 4px 14px rgba(180,83,9,.25)}
+  .logo-badge svg{width:28px;height:28px;color:var(--brand)}
+  .logo b{display:block;line-height:1.15}
+  .logo span{font-size:.7rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:1.5px}
+  .btn{border:none;border-radius:999px;padding:10px 20px;font-weight:700;font-size:.9rem;transition:.15s}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-dark)}
+  .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn-red{background:var(--red-bg);color:var(--red)}
+  .btn-red:hover{background:#fecaca}
+
+  /* PIN lock */
+  .lock{max-width:400px;margin:70px auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--shadow);text-align:center}
+  .lock svg{width:54px;height:54px;color:var(--brand)}
+  .lock h2{margin:12px 0 6px}
+  .lock p{font-size:.9rem;color:var(--ink-soft);margin-bottom:18px}
+  .lock input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px;font-size:1.1rem;letter-spacing:6px;text-align:center;outline:none;margin-bottom:14px}
+  .lock input:focus{border-color:var(--brand)}
+  .lock .err{color:var(--red);font-size:.85rem;margin-bottom:10px;display:none}
+  .lock .btn{width:100%;justify-content:center;padding:13px}
+
+  /* dashboard */
+  main{padding:34px 0 60px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:28px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:1.6rem;letter-spacing:-.5px}
+  .stat span{font-size:.8rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.6px;font-weight:700}
+  .stat.rev b{color:var(--brand)}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:26px;overflow:hidden}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .panel-head h3{font-size:1.1rem}
+  .filters{display:flex;gap:10px;flex-wrap:wrap}
+  .filters input,.filters select{border:1.5px solid var(--line);border-radius:999px;padding:9px 15px;font-size:.88rem;outline:none;background:#fff}
+  .filters input:focus,.filters select:focus{border-color:var(--brand)}
+
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:860px}
+  th{text-align:left;padding:12px 16px;background:#faf7f2;color:var(--ink-soft);font-size:.74rem;text-transform:uppercase;letter-spacing:.7px;border-bottom:1px solid var(--line)}
+  td{padding:12px 16px;border-bottom:1px solid #f2ede4;vertical-align:middle}
+  tr:last-child td{border:none}
+  tr:hover td{background:#fffcf7}
+  .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:var(--brand)}
+  .badge{display:inline-block;border-radius:999px;padding:3px 11px;font-size:.72rem;font-weight:800;letter-spacing:.3px}
+  .b-Pending{background:var(--amber-bg);color:var(--amber)}
+  .b-Approved{background:var(--blue-bg);color:var(--blue)}
+  .b-Active{background:var(--green-bg);color:var(--green)}
+  .b-Returned{background:#ede9fe;color:#6d28d9}
+  .b-Cancelled{background:var(--red-bg);color:var(--red)}
+  .status-select{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;font-size:.82rem;font-weight:700;background:#fff;outline:none}
+  .status-select:focus{border-color:var(--brand)}
+  .row-actions{display:flex;gap:8px;white-space:nowrap}
+  .mini{border:none;border-radius:9px;padding:6px 12px;font-size:.8rem;font-weight:700}
+  .empty{padding:34px;text-align:center;color:var(--ink-soft);font-size:.92rem}
+
+  /* tent status cards */
+  .tents-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:20px}
+  .tent{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
+  .tent .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .tent h4{font-size:1rem}
+  .tent p{font-size:.8rem;color:var(--ink-soft);margin-bottom:12px}
+  .switch{position:relative;width:52px;height:28px;flex:none}
+  .switch input{opacity:0;width:0;height:0}
+  .slider{position:absolute;inset:0;background:#d6d3d1;border-radius:999px;transition:.2s}
+  .slider:before{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 2px 5px rgba(0,0,0,.25)}
+  .switch input:checked + .slider{background:var(--green)}
+  .switch input:checked + .slider:before{transform:translateX(24px)}
+  .tent .state{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+  .tent .state.ok{color:var(--green)}
+  .tent .state.no{color:var(--amber)}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:#1c1917;color:#fff;padding:13px 22px;border-radius:999px;font-size:.9rem;font-weight:600;z-index:120;opacity:0;transition:.3s;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+  .toast.bad{background:#991b1b}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hrow">
+    <a class="logo" href="/">
+      <span class="logo-badge" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M24 5 L44 42 H4 Z" fill="currentColor" opacity=".16"/>
+          <path d="M24 5 L44 42 H4 Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M24 19 L33 42 H15 Z" fill="currentColor"/>
+          <path d="M2 42 H46" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div><b>Omosh Tent Rentals</b><span>Manager Portal</span></div>
+    </a>
+    <div style="display:flex;gap:10px">
+      <a class="btn btn-ghost" href="/">← Back to site</a>
+      <button class="btn btn-ghost" onclick="clearPin()" id="lockBtn" style="display:none">Lock</button>
+    </div>
+  </div>
+</header>
+
+<!-- PIN gate (only when MANAGER_PIN is configured) -->
+<div class="lock" id="lockScreen" style="display:none">
+  <svg viewBox="0 0 48 48" fill="none">
+    <path d="M24 5 L44 42 H4 Z" fill="currentColor" opacity=".16"/>
+    <path d="M24 5 L44 42 H4 Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M24 19 L33 42 H15 Z" fill="currentColor"/>
+    <path d="M2 42 H46" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <h2>Manager access</h2>
+  <p>Enter the manager PIN to view orders and manage tents.</p>
+  <div class="err" id="pinErr">Wrong PIN, try again.</div>
+  <input id="pinInput" type="password" inputmode="numeric" placeholder="••••" autocomplete="off">
+  <button class="btn btn-primary" onclick="submitPin()">Unlock</button>
+</div>
+
+<main id="dash">
+  <div class="wrap">
+    <div class="stats" id="stats"></div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>📦 Orders</h3>
+        <div class="filters">
+          <input id="fPhone" placeholder="Filter by phone…" oninput="renderOrders()">
+          <select id="fStatus" onchange="renderOrders()">
+            <option value="">All statuses</option>
+            <option>Pending</option><option>Approved</option><option>Active</option>
+            <option>Returned</option><option>Cancelled</option>
+          </select>
+          <button class="btn btn-ghost" onclick="loadOrders()">↻ Refresh</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order</th><th>Tent</th><th>Phone</th><th>Location</th>
+              <th>Days</th><th>Total</th><th>Status</th><th>Placed</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody">
+            <tr><td colspan="9" class="empty">Loading orders…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>🏕️ Tent availability</h3>
+        <span style="font-size:.82rem;color:var(--ink-soft)">Toggle a tent off to mark it under maintenance</span>
+      </div>
+      <div class="tents-grid" id="tentsGrid"></div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var PIN_REQUIRED = {{ pin_required|tojson }};
+var orders = [];
+var tents = [];
+
+function pin(){ return localStorage.getItem('manager_pin') || ''; }
+function headers(extra){
+  var h = {'Content-Type':'application/json'};
+  if(pin()) h['X-Manager-Pin'] = pin();
+  return h;
+}
+function toast(msg, bad){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (bad ? ' bad' : '');
+  setTimeout(function(){ t.className='toast'; }, 3000);
+}
+function money(n){ return 'KES ' + Number(n).toLocaleString(); }
+
+/* ---- auth ---- */
+function unlocked(){ return !PIN_REQUIRED || pin().length > 0; }
+function showApp(){
+  document.getElementById('lockScreen').style.display = 'none';
+  document.getElementById('dash').style.display = '';
+  document.getElementById('lockBtn').style.display = '';
+  loadOrders(); loadTents();
+}
+function submitPin(){
+  var v = document.getElementById('pinInput').value.trim();
+  if(!v) return;
+  localStorage.setItem('manager_pin', v);
+  // verify against a harmless protected call
+  fetch('/api/tents/' + encodeURIComponent(Object.keys({omega_one:1})[0]), {
+    method:'PATCH', headers: headers(), body: JSON.stringify({status:'available'})
+  }).then(function(r){
+    if(r.status === 401){
+      localStorage.removeItem('manager_pin');
+      document.getElementById('pinErr').style.display = 'block';
+      document.getElementById('pinInput').value = '';
+      return;
+    }
+    document.getElementById('pinErr').style.display = 'none';
+    showApp();
+  }).catch(function(){ showApp(); });
+}
+function clearPin(){ localStorage.removeItem('manager_pin'); location.reload(); }
+document.getElementById('pinInput') && document.getElementById('pinInput').addEventListener('keydown', function(e){
+  if(e.key === 'Enter') submitPin();
+});
+
+/* ---- orders ---- */
+function loadOrders(){
+  fetch('/api/orders').then(function(r){ return r.json(); }).then(function(data){
+    orders = data || [];
+    renderOrders(); renderStats();
+  }).catch(function(){
+    document.getElementById('ordersBody').innerHTML =
+      '<tr><td colspan="9" class="empty" style="color:#b91c1c">Failed to load orders.</td></tr>';
+  });
+}
+function renderOrders(){
+  var phone = document.getElementById('fPhone').value.trim();
+  var st = document.getElementById('fStatus').value;
+  var rows = orders.filter(function(o){
+    return (!phone || o.phone.indexOf(phone) !== -1) && (!st || o.status === st);
+  });
+  var body = document.getElementById('ordersBody');
+  if(!rows.length){ body.innerHTML = '<tr><td colspan="9" class="empty">No orders found.</td></tr>'; return; }
+  body.innerHTML = rows.map(function(o){
+    var opts = ['Pending','Approved','Active','Returned','Cancelled'].map(function(s){
+      return '<option' + (s === o.status ? ' selected' : '') + '>' + s + '</option>';
+    }).join('');
+    return '<tr>' +
+      '<td class="mono">' + o.order_id + '</td>' +
+      '<td>' + (o.tent_name || o.tent_id) + '</td>' +
+      '<td>' + o.phone + '</td>' +
+      '<td>' + o.location + '</td>' +
+      '<td>' + o.days + '</td>' +
+      '<td><b>' + money(o.total) + '</b></td>' +
+      '<td><span class="badge b-' + o.status + '">' + o.status + '</span></td>' +
+      '<td style="font-size:.78rem;color:#57534e">' + o.created_at + '</td>' +
+      '<td><div class="row-actions">' +
+        '<select class="status-select" onchange="setStatus(\'' + o.order_id + '\', this.value)">' + opts + '</select>' +
+        '<button class="mini btn-red" onclick="delOrder(\'' + o.order_id + '\')">Delete</button>' +
+      '</div></td></tr>';
+  }).join('');
+}
+function renderStats(){
+  var s = {Pending:0, Approved:0, Active:0, Returned:0, Cancelled:0};
+  var revenue = 0;
+  orders.forEach(function(o){
+    s[o.status] = (s[o.status] || 0) + 1;
+    if(o.status === 'Approved' || o.status === 'Active' || o.status === 'Returned') revenue += o.total;
+  });
+  document.getElementById('stats').innerHTML =
+    stat(orders.length, 'Total orders') + stat(s.Pending, 'Pending') +
+    stat(s.Approved, 'Approved') + stat(s.Active, 'Active') +
+    '<div class="stat rev"><span>Booked revenue</span><b>' + money(revenue) + '</b></div>';
+}
+function stat(n, label){ return '<div class="stat"><span>' + label + '</span><b>' + n + '</b></div>'; }
+
+function setStatus(id, status){
+  fetch('/api/order/' + encodeURIComponent(id), {
+    method:'PATCH', headers: headers(), body: JSON.stringify({status: status})
+  }).then(function(r){ return r.json().then(function(j){ return {s:r.status, j:j}; }); })
+  .then(function(res){
+    if(res.s === 401){ toast('Invalid Manager PIN', true); return; }
+    if(res.s !== 200){ toast(res.j.error || 'Update failed', true); loadOrders(); return; }
+    toast(id + ' → ' + status + ' ✓');
+    loadOrders();
+  }).catch(function(){ toast('Network error', true); });
+}
+function delOrder(id){
+  if(!confirm('Delete order ' + id + '? This cannot be undone.')) return;
+  fetch('/api/order/' + encodeURIComponent(id), {method:'DELETE', headers: headers()})
+  .then(function(r){ return r.json().then(function(j){ return {s:r.status, j:j}; }); })
+  .then(function(res){
+    if(res.s === 401){ toast('Invalid Manager PIN', true); return; }
+    if(res.s !== 200){ toast(res.j.error || 'Delete failed', true); return; }
+    toast(id + ' deleted'); loadOrders();
+  }).catch(function(){ toast('Network error', true); });
+}
+
+/* ---- tents ---- */
+function loadTents(){
+  fetch('/api/tents').then(function(r){ return r.json(); }).then(function(data){
+    tents = data || [];
+    var g = document.getElementById('tentsGrid');
+    if(!tents.length){ g.innerHTML = '<div class="empty">No tents found.</div>'; return; }
+    g.innerHTML = tents.map(function(t){
+      var on = t.status === 'available';
+      return '<div class="tent">' +
+        '<div class="top"><h4>' + t.name + '</h4>' +
+          '<label class="switch"><input type="checkbox" ' + (on?'checked':'') +
+          ' onchange="setTent(\'' + t.id + '\', this.checked)"><span class="slider"></span></label>' +
+        '</div>' +
+        '<p>' + t.size + ' · ' + t.capacity + '<br>' + money(t.price_per_day) + '/day</p>' +
+        '<div class="state ' + (on?'ok':'no') + '">' + (on ? '● Available' : '● Maintenance') + '</div>' +
+      '</div>';
+    }).join('');
+  }).catch(function(){
+    document.getElementById('tentsGrid').innerHTML = '<div class="empty" style="color:#b91c1c">Failed to load tents.</div>';
+  });
+}
+function setTent(id, available){
+  fetch('/api/tents/' + encodeURIComponent(id), {
+    method:'PATCH', headers: headers(),
+    body: JSON.stringify({status: available ? 'available' : 'maintenance'})
+  }).then(function(r){ return r.json().then(function(j){ return {s:r.status, j:j}; }); })
+  .then(function(res){
+    if(res.s === 401){ toast('Invalid Manager PIN', true); loadTents(); return; }
+    if(res.s !== 200){ toast(res.j.error || 'Update failed', true); loadTents(); return; }
+    toast(id + ' is now ' + res.j.status + ' ✓');
+    loadTents();
+  }).catch(function(){ toast('Network error', true); });
+}
+
+/* ---- boot: show the dashboard by default; only hide it when a PIN is required ---- */
+if(PIN_REQUIRED && !pin()){
+  document.getElementById('dash').style.display = 'none';
+  document.getElementById('lockScreen').style.display = '';
+} else {
+  showApp();
+}
+</script>
+</body>
+</html>
