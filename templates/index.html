@@ -78,11 +78,22 @@
   .sec-head p{color:var(--ink-soft);font-size:.98rem;max-width:60ch}
 
   /* ---------- Tent cards ---------- */
-  .tents-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:22px}
+  .tents-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
   .tent-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.2s}
   .tent-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(28,25,23,.12)}
-  .tent-visual{height:140px;display:grid;place-items:center;background:linear-gradient(150deg,#fff7ed,#fde68a);position:relative;border-bottom:1px solid var(--line)}
+  .tent-visual{height:170px;display:grid;place-items:center;background:linear-gradient(150deg,#fff7ed,#fde68a);position:relative;border-bottom:1px solid var(--line);overflow:hidden}
   .tent-visual svg{width:96px;height:96px;color:var(--brand)}
+  .tent-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+  .tent-visual .badge{z-index:2}
+  .tent-card.featured{grid-column:1/-1;flex-direction:row}
+  .tent-card.featured .tent-visual{height:auto;min-height:320px;width:48%;border-bottom:none;border-right:1px solid var(--line);flex:none}
+  .tent-card.featured .tent-body{padding:30px 32px;gap:12px;justify-content:center}
+  .tent-card.featured h3{font-size:1.8rem}
+  .tent-card.featured .price{font-size:2rem}
+  .tent-card.featured .price small{font-size:.9rem}
+  .tent-card.featured .tent-desc{font-size:.97rem}
+  .tent-card.featured .tent-meta{font-size:.92rem}
+  .tent-card.featured .btn{font-size:1rem;padding:14px 24px}
   .badge{position:absolute;top:12px;right:12px;border-radius:999px;padding:4px 12px;font-size:.72rem;font-weight:800;letter-spacing:.3px;text-transform:uppercase}
   .badge.available{background:var(--green-bg);color:var(--green)}
   .badge.maintenance{background:var(--amber-bg);color:#a16207}
@@ -119,6 +130,19 @@
   .err{color:#fca5a5;font-size:.88rem;margin-top:10px;display:none}
   .ok{color:#86efac;font-size:.88rem;margin-top:10px;display:none}
 
+  /* ---------- AI assistant band ---------- */
+  #assistant{padding-top:6px}
+  .ai-band{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;background:linear-gradient(145deg,#fff7ed,#fef3c7);border:1px solid #fde68a;border-radius:26px;padding:44px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .ai-band::after{content:"🤖";position:absolute;right:-10px;top:-26px;font-size:7rem;opacity:.09;transform:rotate(12deg);pointer-events:none}
+  .ai-copy h2{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.4px;margin:14px 0 10px}
+  .ai-copy p{color:var(--ink-soft);font-size:.97rem;max-width:52ch}
+  .ai-copy .btn{margin-top:18px}
+  .ai-note{font-size:.78rem;margin-top:10px;color:#a16207}
+  .ai-demo{background:#fff;border-radius:18px;padding:20px;box-shadow:0 16px 40px rgba(146,64,14,.14);display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
+  .bubble{max-width:88%;padding:10px 14px;border-radius:14px;font-size:.88rem;line-height:1.55}
+  .bubble.me{background:var(--brand);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .bubble.bot{background:#faf7f2;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+
   /* ---------- Footer ---------- */
   footer{background:#1c1917;color:#a8a29e;padding:44px 0 30px;margin-top:20px}
   .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
@@ -150,6 +174,8 @@
 
   /* ---------- Chat widget ---------- */
   .chat-fab{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;border:none;background:var(--brand);color:#fff;font-size:1.5rem;box-shadow:0 12px 28px rgba(180,83,9,.45);z-index:90;display:grid;place-items:center;transition:.2s}
+  @keyframes pulse{0%{box-shadow:0 12px 28px rgba(180,83,9,.45),0 0 0 0 rgba(180,83,9,.5)}70%{box-shadow:0 12px 28px rgba(180,83,9,.45),0 0 0 16px rgba(180,83,9,0)}100%{box-shadow:0 12px 28px rgba(180,83,9,.45),0 0 0 0 rgba(180,83,9,0)}}
+  .chat-fab{animation:pulse 2.6s infinite}
   .chat-fab:hover{transform:scale(1.06)}
   .chat-panel{position:fixed;right:22px;bottom:96px;width:min(350px,calc(100vw - 44px));height:460px;background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;z-index:90;border:1px solid var(--line)}
   .chat-panel.open{display:flex}
@@ -178,6 +204,10 @@
     nav.main-nav{display:none}
     .foot-grid{grid-template-columns:1fr}
     section{padding:40px 0}
+    .ai-band{grid-template-columns:1fr;padding:26px}
+    .tent-card.featured{flex-direction:column}
+    .tent-card.featured .tent-visual{width:100%;min-height:220px;border-right:none;border-bottom:1px solid var(--line)}
+    .tent-card.featured .tent-body{padding:22px}
   }
 </style>
 </head>
@@ -203,6 +233,7 @@
     <nav class="main-nav">
       <a href="#tents">Our Tents</a>
       <a href="#how">How it works</a>
+      <a href="#assistant">Ask AI</a>
       <a href="#track">Track booking</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -270,6 +301,25 @@
     </div>
     <div class="tents-grid" id="tentsGrid">
       <p style="color:#57534e">Loading tents…</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AI ASSISTANT ===== -->
+<section id="assistant">
+  <div class="wrap ai-band">
+    <div class="ai-copy">
+      <span class="pill">🤖 AI booking assistant</span>
+      <h2>Not sure which tent fits your event?</h2>
+      <p>Our AI assistant knows every tent, price and capacity. Tell it the occasion and the number of guests — it recommends the right tent, quotes the total, and can book it for you right there in the chat.</p>
+      <button class="btn btn-primary" onclick="toggleChat()">💬 Chat with the assistant</button>
+      <p class="ai-note">Live prices &amp; availability · Same booking system · Support line 0741756028</p>
+    </div>
+    <div class="ai-demo">
+      <div class="bubble me">Hi! We're planning a wedding, about 200 guests</div>
+      <div class="bubble bot">Congratulations! 🎉 The <b>Brax Tent</b> (150–250 guests) fits perfectly — KES 7,000/day. For 2 days that's <b>KES 14,000</b> including delivery and setup. Shall I book it?</div>
+      <div class="bubble me">Yes please — 0712345678, Kahawa West</div>
+      <div class="bubble bot">✅ Booked! Order <b>TNT-1A2B3C</b> created, status: pending approval. Anything else I can help with?</div>
     </div>
   </div>
 </section>
@@ -431,10 +481,11 @@ function loadTents(){
     .then(function(data){
       TENTS = data;
       if(!data.length){ grid.innerHTML = '<p>No tents found.</p>'; return; }
-      grid.innerHTML = data.map(function(t){
+      grid.innerHTML = data.map(function(t, idx){
         var open = t.status === 'available';
-        return '<article class="tent-card">' +
+        return '<article class="tent-card' + (idx === 0 ? ' featured' : '') + '">' +
           '<div class="tent-visual">' + tentIcon() +
+            '<img src="/static/' + t.image + '" alt="' + t.name + ' tent" loading="lazy" onerror="this.remove()">' +
             '<span class="badge ' + (open ? 'available' : 'maintenance') + '">' + (open ? 'Available' : 'Maintenance') + '</span>' +
           '</div>' +
           '<div class="tent-body">' +
