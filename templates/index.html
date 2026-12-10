@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omosh Tent Rentals — Book Tents in Kenya</title>
+<meta name="description" content="Book event tents in Kenya — weddings, parties, corporate events. Omega One, Brax, Loud Voice and Jaboda tents from KES 4,000 per day.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 5 L44 42 H4 Z' fill='%23b45309'/%3E%3Cpath d='M24 20 L33 42 H15 Z' fill='%23fff7ed'/%3E%3Cpath d='M2 42 H46' stroke='%231c1917' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#1c1917;
+    --ink-soft:#57534e;
+    --paper:#fffaf3;
+    --card:#ffffff;
+    --line:#e7e0d5;
+    --brand:#b45309;
+    --brand-dark:#92400e;
+    --accent:#f59e0b;
+    --green:#15803d;
+    --green-bg:#dcfce7;
+    --amber-bg:#fef3c7;
+    --red:#b91c1c;
+    --red-bg:#fee2e2;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(28,25,23,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+  img{max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  .wrap{width:min(1120px,92%);margin:0 auto}
+
+  /* ---------- Logo ---------- */
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(255,250,243,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo-badge{width:48px;height:48px;border-radius:14px;background:var(--brand);display:grid;place-items:center;box-shadow:0 6px 16px rgba(180,83,9,.32);flex:none}
+  .logo-badge svg{width:32px;height:32px;color:#fff7ed}
+  .logo-name{display:flex;flex-direction:column;line-height:1.15}
+  .logo-name b{font-size:1.05rem;letter-spacing:.2px}
+  .logo-name span{font-size:.72rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:1.6px}
+  nav.main-nav{display:flex;gap:26px;align-items:center;font-size:.95rem;font-weight:600;color:var(--ink-soft)}
+  nav.main-nav a:hover{color:var(--brand)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:999px;padding:11px 22px;font-weight:700;font-size:.95rem;transition:.18s}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(180,83,9,.35)}
+  .btn-primary:hover{background:var(--brand-dark);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+  .nav-cta{display:flex;gap:10px;align-items:center}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:70px 0 60px;background:linear-gradient(180deg,#fff7ed 0%,rgba(255,247,237,0) 55%)}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  .hero-copy{animation:rise .7s ease both}
+  .hero-art{animation:rise .7s .18s ease both}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#fef3c7;color:#92400e;border:1px solid #fde68a;border-radius:999px;padding:6px 14px;font-size:.8rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+  h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.12;margin:18px 0 14px;letter-spacing:-.5px}
+  h1 em{font-style:normal;color:var(--brand);position:relative}
+  .hero p.lead{font-size:1.08rem;color:var(--ink-soft);max-width:54ch}
+  .hero-actions{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+  .hero-stats div b{display:block;font-size:1.35rem;color:var(--ink)}
+  .hero-stats div span{font-size:.82rem;color:var(--ink-soft)}
+  .hero-art{position:relative;display:grid;place-items:center}
+  .hero-photo{width:min(100%,540px);aspect-ratio:4/3;object-fit:cover;border-radius:26px;border:7px solid #fff;box-shadow:0 30px 60px rgba(146,64,14,.22);transform:rotate(1.2deg);background:#fde68a}
+  .hero-art svg{width:min(100%,420px);height:auto;filter:drop-shadow(0 24px 30px rgba(146,64,14,.18))}
+  .photo-tag{position:absolute;left:18px;bottom:-16px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.8rem;font-weight:700;box-shadow:var(--shadow);display:flex;gap:8px;align-items:center}
+  .photo-tag svg{width:20px;height:20px;color:var(--brand);filter:none}
+
+  /* ---------- Sections ---------- */
+  section{padding:56px 0}
+  .sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.4px}
+  .sec-head p{color:var(--ink-soft);font-size:.98rem;max-width:60ch}
+
+  /* ---------- Tent cards ---------- */
+  .tents-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:22px}
+  .tent-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.2s}
+  .tent-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(28,25,23,.12)}
+  .tent-visual{height:140px;display:grid;place-items:center;background:linear-gradient(150deg,#fff7ed,#fde68a);position:relative;border-bottom:1px solid var(--line)}
+  .tent-visual svg{width:96px;height:96px;color:var(--brand)}
+  .badge{position:absolute;top:12px;right:12px;border-radius:999px;padding:4px 12px;font-size:.72rem;font-weight:800;letter-spacing:.3px;text-transform:uppercase}
+  .badge.available{background:var(--green-bg);color:var(--green)}
+  .badge.maintenance{background:var(--amber-bg);color:#a16207}
+  .tent-body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .tent-body h3{font-size:1.15rem}
+  .price{font-size:1.3rem;font-weight:800;color:var(--brand)}
+  .price small{font-size:.78rem;font-weight:600;color:var(--ink-soft)}
+  .tent-meta{display:flex;flex-direction:column;gap:6px;font-size:.86rem;color:var(--ink-soft)}
+  .tent-meta span{display:flex;gap:8px;align-items:flex-start}
+  .tent-meta i{font-style:normal;color:var(--brand);font-weight:700;flex:none}
+  .tent-desc{font-size:.86rem;color:var(--ink-soft);flex:1}
+  .tent-card .btn{width:100%;justify-content:center;margin-top:6px}
+
+  /* ---------- Steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .step b.num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--brand);color:#fff;font-size:.95rem;margin-bottom:12px}
+  .step h4{margin-bottom:6px}
+  .step p{font-size:.88rem;color:var(--ink-soft)}
+
+  /* ---------- Track ---------- */
+  .track-box{background:linear-gradient(145deg,#1c1917,#292524);color:#fff;border-radius:22px;padding:36px;box-shadow:var(--shadow)}
+  .track-box h2{color:#fff}
+  .track-box p{color:#d6d3d1;font-size:.95rem}
+  .track-form{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+  .track-form input{flex:1;min-width:220px;border-radius:999px;border:1.5px solid #44403c;background:#1c1917;color:#fff;padding:13px 20px;font-size:.95rem;outline:none}
+  .track-form input:focus{border-color:var(--accent)}
+  .track-form .btn-primary{background:var(--accent);color:#1c1917;box-shadow:none}
+  .track-form .btn-primary:hover{background:#d97706}
+  #trackResult{margin-top:18px;background:#292524;border:1px solid #44403c;border-radius:14px;padding:16px 18px;font-size:.92rem;display:none}
+  #trackResult .row{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-bottom:1px dashed #44403c}
+  #trackResult .row:last-child{border:none}
+  #trackResult .row span:last-child{font-weight:700;color:#fde68a;text-align:right}
+  .err{color:#fca5a5;font-size:.88rem;margin-top:10px;display:none}
+  .ok{color:#86efac;font-size:.88rem;margin-top:10px;display:none}
+
+  /* ---------- Footer ---------- */
+  footer{background:#1c1917;color:#a8a29e;padding:44px 0 30px;margin-top:20px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+  footer h5{color:#fff;margin-bottom:10px;font-size:.95rem}
+  footer a,footer p{font-size:.9rem;display:block;margin:5px 0}
+  footer a:hover{color:var(--accent)}
+  .foot-logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;margin-bottom:10px}
+  .foot-logo svg{width:30px;height:30px;color:var(--accent)}
+  .copyright{border-top:1px solid #292524;margin-top:28px;padding-top:18px;font-size:.8rem;text-align:center;color:#78716c}
+
+  /* ---------- Booking modal ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(28,25,23,.55);display:none;place-items:center;z-index:100;padding:16px}
+  .overlay.open{display:grid}
+  .modal{background:#fff;border-radius:20px;width:min(460px,100%);padding:26px;box-shadow:0 30px 60px rgba(0,0,0,.3);max-height:92vh;overflow:auto}
+  .modal h3{margin-bottom:4px}
+  .modal .sub{font-size:.86rem;color:var(--ink-soft);margin-bottom:16px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:.8rem;font-weight:700;margin-bottom:5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.5px}
+  .field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font-size:.95rem;outline:none;background:#fff}
+  .field input:focus,.field select:focus{border-color:var(--brand)}
+  .modal-actions{display:flex;gap:10px;margin-top:6px}
+  .modal-actions .btn{flex:1;justify-content:center}
+  .close-x{float:right;border:none;background:#f5f5f4;width:32px;height:32px;border-radius:50%;font-size:1rem;color:var(--ink-soft)}
+  .close-x:hover{background:#e7e5e4}
+  #bookTotal{background:#fffbeb;border:1px dashed #fcd34d;border-radius:12px;padding:10px 14px;font-size:.9rem;text-align:center;margin-bottom:14px;color:#92400e;font-weight:600}
+  .success-box{text-align:center;padding:10px 0}
+  .success-box .tick{width:64px;height:64px;border-radius:50%;background:var(--green-bg);color:var(--green);display:grid;place-items:center;margin:0 auto 14px;font-size:1.8rem}
+  .order-code{font-size:1.5rem;font-weight:800;color:var(--brand);letter-spacing:1px;margin:6px 0}
+
+  /* ---------- Chat widget ---------- */
+  .chat-fab{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;border:none;background:var(--brand);color:#fff;font-size:1.5rem;box-shadow:0 12px 28px rgba(180,83,9,.45);z-index:90;display:grid;place-items:center;transition:.2s}
+  .chat-fab:hover{transform:scale(1.06)}
+  .chat-panel{position:fixed;right:22px;bottom:96px;width:min(350px,calc(100vw - 44px));height:460px;background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;z-index:90;border:1px solid var(--line)}
+  .chat-panel.open{display:flex}
+  .chat-head{background:var(--brand);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+  .chat-head svg{width:26px;height:26px;color:#fde68a}
+  .chat-head b{font-size:.98rem}
+  .chat-head small{display:block;font-size:.74rem;opacity:.85}
+  .chat-head .close-x{background:rgba(255,255,255,.15);color:#fff;margin-left:auto;float:none}
+  .chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fafaf9}
+  .msg{max-width:85%;padding:9px 13px;border-radius:14px;font-size:.88rem;line-height:1.5}
+  .msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+  .msg.me{background:var(--brand);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fff}
+  .chat-input input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:10px 14px;font-size:.9rem;outline:none}
+  .chat-input input:focus{border-color:var(--brand)}
+  .chat-input button{border:none;background:var(--brand);color:#fff;width:42px;height:42px;border-radius:50%;font-size:1rem}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:#1c1917;color:#fff;padding:13px 22px;border-radius:999px;font-size:.9rem;font-weight:600;z-index:120;opacity:0;transition:.3s;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+  .toast.bad{background:#991b1b}
+
+  @media(max-width:880px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-art{order:-1}
+    .hero-art svg{width:min(72%,300px)}
+    nav.main-nav{display:none}
+    .foot-grid{grid-template-columns:1fr}
+    section{padding:40px 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER / LOGO WITH TENT ICON ===== -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/">
+      <span class="logo-badge" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M24 5 L44 42 H4 Z" fill="currentColor" opacity=".16"/>
+          <path d="M24 5 L44 42 H4 Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M24 19 L33 42 H15 Z" fill="currentColor"/>
+          <path d="M2 42 H46" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="logo-name">
+        <b>Omosh Tent Rentals</b>
+        <span>Events · Kenya</span>
+      </span>
+    </a>
+    <nav class="main-nav">
+      <a href="#tents">Our Tents</a>
+      <a href="#how">How it works</a>
+      <a href="#track">Track booking</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="/manager">Manager</a>
+      <a class="btn btn-primary" href="#tents">Book a tent</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="pill">🏕️ Delivery &amp; setup countrywide</span>
+      <h1>The right tent for <em>every gathering</em> — booked in minutes.</h1>
+      <p class="lead">Weddings, church services, corporate events or small family functions. Pick a tent, send your details, and we handle the rest.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#tents">Browse tents →</a>
+        <a class="btn btn-ghost" href="#track">Track my booking</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>4</b><span>Tent sizes</span></div>
+        <div><b>KES 4,000</b><span>Per day, from</span></div>
+        <div><b>300+</b><span>Guest capacity</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img class="hero-photo" src="/static/hero-tent.jpg" alt="Elegant white event marquee tent set up on a green lawn at golden hour"
+           onerror="this.remove();document.getElementById('heroFallback').style.display='block'">
+      <svg id="heroFallback" viewBox="0 0 420 320" fill="none" aria-label="Tent illustration" style="display:none">
+        <ellipse cx="210" cy="272" rx="185" ry="26" fill="#fde68a" opacity=".7"/>
+        <path d="M210 34 L360 260 H60 Z" fill="#fff7ed" stroke="#b45309" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M210 34 L360 260 H210 Z" fill="#fde68a" opacity=".55"/>
+        <path d="M210 130 L272 260 H148 Z" fill="#b45309"/>
+        <path d="M210 34 L210 130" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+        <path d="M30 260 H390" stroke="#1c1917" stroke-width="7" stroke-linecap="round"/>
+        <path d="M60 260 L34 286 M360 260 L386 286" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+        <path d="M210 34 L244 52 L210 70" fill="#f59e0b" stroke="#b45309" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="74" cy="86" r="7" fill="#f59e0b"/>
+        <circle cx="352" cy="120" r="5" fill="#b45309" opacity=".5"/>
+      </svg>
+      <span class="photo-tag">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M24 5 L44 42 H4 Z" fill="currentColor" opacity=".16"/>
+          <path d="M24 5 L44 42 H4 Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M24 19 L33 42 H15 Z" fill="currentColor"/>
+          <path d="M2 42 H46" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        Setup &amp; dismantle included
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TENTS ===== -->
+<section id="tents">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Choose your tent</h2>
+        <p>Live availability and daily prices. Every tent includes delivery and professional setup.</p>
+      </div>
+      <button class="btn btn-ghost" onclick="loadTents()">↻ Refresh availability</button>
+    </div>
+    <div class="tents-grid" id="tentsGrid">
+      <p style="color:#57534e">Loading tents…</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section id="how" style="background:#fff;border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>How booking works</h2><p>Three simple steps from click to setup.</p></div></div>
+    <div class="steps">
+      <div class="step"><b class="num">1</b><h4>Pick your tent</h4><p>Compare sizes, capacity and daily rates, then hit “Book now”.</p></div>
+      <div class="step"><b class="num">2</b><h4>Send your details</h4><p>Give us your phone number, delivery location and number of days.</p></div>
+      <div class="step"><b class="num">3</b><h4>We deliver &amp; set up</h4><p>You receive an order code instantly. Our team confirms and sets up on the big day.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRACK ===== -->
+<section id="track">
+  <div class="wrap">
+    <div class="track-box">
+      <h2>Track your booking</h2>
+      <p>Enter the order code you received (e.g. TNT-1A2B3C) to see its status.</p>
+      <form class="track-form" onsubmit="trackOrder(event)">
+        <input id="trackInput" placeholder="TNT-XXXXXX" autocomplete="off" required>
+        <button class="btn btn-primary" type="submit">Track</button>
+      </form>
+      <div id="trackResult"></div>
+      <div class="err" id="trackErr"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="contact">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-logo">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M24 5 L44 42 H4 Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M24 19 L33 42 H15 Z" fill="currentColor"/>
+          <path d="M2 42 H46" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        Omosh Tent Rentals
+      </div>
+      <p>Reliable event tents for weddings, parties, church services and corporate events across Kenya.</p>
+    </div>
+    <div>
+      <h5>Quick links</h5>
+      <a href="#tents">Our tents</a>
+      <a href="#how">How it works</a>
+      <a href="#track">Track booking</a>
+      <a href="/manager">Manager portal</a>
+    </div>
+    <div>
+      <h5>Talk to us</h5>
+      <a href="tel:0741756028">📞 0741756028</a>
+      <a href="mailto:hello@moshtents.co.ke">✉️ hello@moshtents.co.ke</a>
+      <p>Mon–Sat · 7am – 7pm</p>
+    </div>
+  </div>
+  <div class="wrap copyright">© <span id="year"></span> Omosh Tent Rentals. All rights reserved.</div>
+</footer>
+
+<!-- ===== BOOKING MODAL ===== -->
+<div class="overlay" id="bookOverlay" onclick="if(event.target===this)closeBook()">
+  <div class="modal" id="bookModal">
+    <button class="close-x" onclick="closeBook()" aria-label="Close">✕</button>
+    <div id="bookForm">
+      <h3>Book a tent</h3>
+      <p class="sub" id="bookTentLabel">—</p>
+      <div id="bookTotal">Total: —</div>
+      <form onsubmit="submitBooking(event)">
+        <div class="field">
+          <label for="bTent">Tent</label>
+          <select id="bTent" onchange="updateTotal()" required></select>
+        </div>
+        <div class="field">
+          <label for="bPhone">Phone (10 digits)</label>
+          <input id="bPhone" type="tel" inputmode="numeric" placeholder="0712345678" maxlength="10" required>
+        </div>
+        <div class="field">
+          <label for="bLoc">Delivery location</label>
+          <input id="bLoc" placeholder="e.g. Kahawa West, Nairobi" required>
+        </div>
+        <div class="field">
+          <label for="bDays">Number of days (1–30)</label>
+          <input id="bDays" type="number" min="1" max="30" value="1" required oninput="updateTotal()">
+        </div>
+        <div class="err" id="bookErr"></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" type="button" onclick="closeBook()">Cancel</button>
+          <button class="btn btn-primary" type="submit" id="bookSubmit">Confirm booking</button>
+        </div>
+      </form>
+    </div>
+    <div id="bookSuccess" class="success-box" style="display:none">
+      <div class="tick">✓</div>
+      <h3>Booking received!</h3>
+      <div class="order-code" id="okCode"></div>
+      <p class="sub" id="okDetail"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeBook()">Close</button>
+        <a class="btn btn-primary" href="#track" onclick="closeBook()">Track it</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHAT ASSISTANT ===== -->
+<button class="chat-fab" id="chatFab" onclick="toggleChat()" title="Chat with our booking assistant">💬</button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <svg viewBox="0 0 48 48" fill="none">
+      <path d="M24 5 L44 42 H4 Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M24 19 L33 42 H15 Z" fill="currentColor"/>
+      <path d="M2 42 H46" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div><b>Booking Assistant</b><small>Ask about tents &amp; prices</small></div>
+    <button class="close-x" onclick="toggleChat()" aria-label="Close chat">✕</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs">
+    <div class="msg bot">Hi! 👋 Ask me about tent sizes, prices per day, or availability — I can also help you book.</div>
+  </div>
+  <form class="chat-input" onsubmit="sendChat(event)">
+    <input id="chatText" placeholder="Type a message…" autocomplete="off">
+    <button type="submit" aria-label="Send">➤</button>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var TENTS = [];
+var currentTent = null;
+var sessionId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now());
+document.getElementById('year').textContent = new Date().getFullYear();
+
+function money(n){ return 'KES ' + Number(n).toLocaleString(); }
+
+function toast(msg, bad){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (bad ? ' bad' : '');
+  setTimeout(function(){ t.className = 'toast'; }, 3200);
+}
+
+function tentIcon(){
+  return '<svg viewBox="0 0 48 48" fill="none">' +
+    '<path d="M24 5 L44 42 H4 Z" fill="currentColor" opacity=".14"/>' +
+    '<path d="M24 5 L44 42 H4 Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M24 19 L33 42 H15 Z" fill="currentColor"/>' +
+    '<path d="M2 42 H46" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+}
+
+function loadTents(){
+  var grid = document.getElementById('tentsGrid');
+  fetch('/api/tents')
+    .then(function(r){ if(!r.ok) throw new Error('bad status'); return r.json(); })
+    .then(function(data){
+      TENTS = data;
+      if(!data.length){ grid.innerHTML = '<p>No tents found.</p>'; return; }
+      grid.innerHTML = data.map(function(t){
+        var open = t.status === 'available';
+        return '<article class="tent-card">' +
+          '<div class="tent-visual">' + tentIcon() +
+            '<span class="badge ' + (open ? 'available' : 'maintenance') + '">' + (open ? 'Available' : 'Maintenance') + '</span>' +
+          '</div>' +
+          '<div class="tent-body">' +
+            '<h3>' + t.name + '</h3>' +
+            '<div class="price">' + money(t.price_per_day) + ' <small>/ day</small></div>' +
+            '<div class="tent-meta">' +
+              '<span><i>👥</i>' + t.capacity + '</span>' +
+              '<span><i>📐</i>' + t.size + '</span>' +
+              '<span><i>✨</i>' + t.best_for + '</span>' +
+            '</div>' +
+            '<p class="tent-desc">' + t.description + '</p>' +
+            '<button class="btn btn-primary" ' + (open ? '' : 'disabled') + ' onclick="openBook(\'' + t.id + '\')">' +
+              (open ? 'Book now' : 'Unavailable') + '</button>' +
+          '</div></article>';
+      }).join('');
+      fillTentSelect();
+    })
+    .catch(function(){
+      grid.innerHTML = '<p style="color:#b91c1c">Could not load tents. Please refresh.</p>';
+    });
+}
+
+function fillTentSelect(){
+  var sel = document.getElementById('bTent');
+  sel.innerHTML = TENTS.filter(function(t){ return t.status === 'available'; })
+    .map(function(t){ return '<option value="' + t.id + '">' + t.name + ' — ' + money(t.price_per_day) + '/day</option>'; }).join('');
+  updateTotal();
+}
+
+function openBook(tentId){
+  if(TENTS.length) fillTentSelect();
+  var sel = document.getElementById('bTent');
+  if(tentId) sel.value = tentId;
+  currentTent = tentId;
+  document.getElementById('bookForm').style.display = '';
+  document.getElementById('bookSuccess').style.display = 'none';
+  document.getElementById('bookErr').style.display = 'none';
+  document.getElementById('bookOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  updateTotal();
+}
+function closeBook(){
+  document.getElementById('bookOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function updateTotal(){
+  var id = document.getElementById('bTent').value;
+  var t = TENTS.find(function(x){ return x.id === id; });
+  var days = parseInt(document.getElementById('bDays').value, 10) || 0;
+  document.getElementById('bookTentLabel').textContent = t ? (t.name + ' · ' + t.size + ' · ' + t.capacity) : '—';
+  document.getElementById('bookTotal').textContent =
+    t && days > 0 ? 'Total: ' + money(t.price_per_day * days) + '  (' + money(t.price_per_day) + ' × ' + days + ' day' + (days>1?'s':'') + ')' : 'Total: —';
+}
+
+function submitBooking(e){
+  e.preventDefault();
+  var err = document.getElementById('bookErr');
+  err.style.display = 'none';
+  var phone = document.getElementById('bPhone').value.replace(/\D/g,'');
+  var loc = document.getElementById('bLoc').value.trim();
+  var days = parseInt(document.getElementById('bDays').value, 10);
+  if(phone.length !== 10){ err.textContent = 'Phone number must be exactly 10 digits (e.g. 0712345678).'; err.style.display='block'; return; }
+  if(loc.length < 3){ err.textContent = 'Please enter a valid delivery location.'; err.style.display='block'; return; }
+  if(!(days >= 1 && days <= 30)){ err.textContent = 'Number of days must be between 1 and 30.'; err.style.display='block'; return; }
+
+  var btn = document.getElementById('bookSubmit');
+  btn.disabled = true; btn.textContent = 'Sending…';
+  fetch('/api/order', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ tent_id: document.getElementById('bTent').value, phone: phone, location: loc, days: days })
+  })
+  .then(function(r){ return r.json().then(function(j){ return {s:r.status, j:j}; }); })
+  .then(function(res){
+    btn.disabled = false; btn.textContent = 'Confirm booking';
+    if(res.s !== 201){ throw new Error(res.j.error || 'Booking failed.'); }
+    document.getElementById('bookForm').style.display = 'none';
+    document.getElementById('bookSuccess').style.display = '';
+    document.getElementById('okCode').textContent = res.j.order_id;
+    document.getElementById('okDetail').textContent =
+      res.j.tent_name + ' · ' + res.j.days + ' day(s) · ' + res.j.location + ' · Total ' + money(res.j.total) + ' · Status: ' + res.j.status;
+    document.getElementById('bPhone').value = '';
+    document.getElementById('bLoc').value = '';
+    document.getElementById('bDays').value = 1;
+    toast('Booking ' + res.j.order_id + ' created ✓');
+  })
+  .catch(function(ex){
+    btn.disabled = false; btn.textContent = 'Confirm booking';
+    err.textContent = ex.message || 'Something went wrong. Try again.';
+    err.style.display = 'block';
+  });
+}
+
+function trackOrder(e){
+  e.preventDefault();
+  var code = document.getElementById('trackInput').value.trim().toUpperCase();
+  var box = document.getElementById('trackResult');
+  var err = document.getElementById('trackErr');
+  box.style.display = 'none'; err.style.display = 'none';
+  fetch('/api/order/' + encodeURIComponent(code))
+    .then(function(r){ return r.json().then(function(j){ return {s:r.status, j:j}; }); })
+    .then(function(res){
+      if(res.s !== 200){ err.textContent = res.j.error || 'Order not found.'; err.style.display='block'; return; }
+      var o = res.j;
+      box.innerHTML =
+        row('Order code', o.order_id) + row('Tent', o.tent_name || o.tent_id) +
+        row('Location', o.location) + row('Phone', o.phone) +
+        row('Days', o.days) + row('Total', money(o.total)) +
+        row('Status', o.status) + row('Placed', o.created_at);
+      box.style.display = 'block';
+    })
+    .catch(function(){ err.textContent = 'Could not reach the server. Try again.'; err.style.display='block'; });
+}
+function row(k,v){ return '<div class="row"><span>' + k + '</span><span>' + (v==null?'—':v) + '</span></div>'; }
+
+/* ---- chat ---- */
+function toggleChat(){
+  var p = document.getElementById('chatPanel');
+  p.classList.toggle('open');
+  if(p.classList.contains('open')) document.getElementById('chatText').focus();
+}
+function addMsg(text, who){
+  var box = document.getElementById('chatMsgs');
+  var d = document.createElement('div');
+  d.className = 'msg ' + who;
+  d.textContent = text;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+  return d;
+}
+function sendChat(e){
+  e.preventDefault();
+  var input = document.getElementById('chatText');
+  var text = input.value.trim();
+  if(!text) return;
+  input.value = '';
+  addMsg(text, 'me');
+  var thinking = addMsg('Typing…', 'bot');
+  fetch('/api/chat', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ message: text, session_id: sessionId })
+  })
+  .then(function(r){ return r.json().then(function(j){ return {s:r.status, j:j}; }); })
+  .then(function(res){
+    thinking.remove();
+    if(res.s !== 200 || res.j.error){ addMsg(res.j.error || 'Sorry, something went wrong.', 'bot'); return; }
+    addMsg(res.j.reply || '…', 'bot');
+  })
+  .catch(function(){ thinking.remove(); addMsg('I could not reach the server. Please try again.', 'bot'); });
+}
+
+loadTents();
+</script>
+</body>
+</html>
